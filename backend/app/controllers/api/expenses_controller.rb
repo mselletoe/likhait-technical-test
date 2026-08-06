@@ -1,5 +1,6 @@
 class Api::ExpensesController < ApplicationController
   def index
+    # Fix: order by the expense's own `date` field, not `created_at`.
     expenses = Expense.includes(:category).order(date: :desc)
 
     if params[:year].present? && params[:month].present?
@@ -9,6 +10,7 @@ class Api::ExpensesController < ApplicationController
       start_date = Date.new(year, month, 1)
       end_date = start_date.end_of_month
 
+      # Fix: filter by `date` instead of `created_at`, so an expense lands in the month it's dated for, not the month it was added.
       expenses = expenses.where(date: start_date..end_date)
     end
 
