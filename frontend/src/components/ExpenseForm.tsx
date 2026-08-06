@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { ExpenseFormData } from "../types";
 import { TextField, SelectBox, Button } from "../vibes";
 import { useExpenseForm } from "../hooks/useExpenseForm";
+import { getTodayDateString } from "../utils/expenseUtils";
 import { useCategories } from "../hooks/useCategories";
 import { AddCategoryModal } from "./AddCategoryModal";
 
@@ -40,6 +41,13 @@ export function ExpenseForm({
     display: "flex",
     gap: "0.5rem",
     alignItems: "flex-end",
+  };
+
+  const dateHintStyle: React.CSSProperties = {
+    display: "block",
+    marginTop: "0.25rem",
+    fontSize: "0.8rem",
+    color: "#6b7280",
   };
 
   const categoryOptions = categories.map((category) => ({
@@ -99,15 +107,23 @@ export function ExpenseForm({
           </Button>
         </div>
 
-        <TextField
-          label="Date"
-          type="date"
-          value={formData.date}
-          onChange={(e) => handleChange("date", e.target.value)}
-          error={errors.date}
-          fullWidth
-          required
-        />
+        <div>
+          <TextField
+            label="Date"
+            type="date"
+            value={formData.date}
+            onChange={(e) => handleChange("date", e.target.value)}
+            error={errors.date}
+            max={getTodayDateString()}
+            fullWidth
+            required
+          />
+          {!errors.date && (
+            <span style={dateHintStyle}>
+              Expenses can only be dated today or earlier
+            </span>
+          )}
+        </div>
 
         <div style={buttonGroupStyle}>
           <Button type="submit" variant="primary" disabled={isSubmitting} fullWidth>

@@ -29,6 +29,29 @@ export function formatDate(date: Date): string {
 }
 
 /**
+ * Get today's date formatted as YYYY-MM-DD
+ */
+export function getTodayDateString(): string {
+  return formatDate(new Date());
+}
+
+/**
+ * Check whether a given date string (YYYY-MM-DD) is in the future relative to today.
+ */
+export function isFutureDate(dateString: string): boolean {
+  if (!dateString) return false;
+
+  const [year, month, day] = dateString.split("-").map(Number);
+  if (!year || !month || !day) return false;
+
+  const inputDate = new Date(year, month - 1, day);
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  return inputDate.getTime() > today.getTime();
+}
+
+/**
  * Get days in month
  */
 export function getDaysInMonth(year: number, month: number): number {
